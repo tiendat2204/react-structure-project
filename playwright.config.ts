@@ -15,7 +15,7 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: 'pnpm dev',
+    command: 'npm run dev',
     port: PORT,
     reuseExistingServer: !process.env.CI,
     env: { VITE_USE_MOCKS: 'true' }

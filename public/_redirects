@@ -1,0 +1,2 @@
+# Netlify: serve the SPA for every route so a reload on /login or /examples is not a 404.
+/*    /index.html   200

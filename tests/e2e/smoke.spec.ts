@@ -14,6 +14,11 @@ test('redirects to login, signs in and lists examples', async ({ page }) => {
 test('login page has no serious accessibility violations', async ({ page }) => {
   await page.goto('/login')
   await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible()
+  // The card fades in; measuring contrast mid-fade reports false violations, so wait for full opacity.
+  await expect(page.getByRole('heading', { name: 'Sign in' }).locator('xpath=ancestor::*[@style][1]')).toHaveCSS(
+    'opacity',
+    '1'
+  )
 
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
   const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
