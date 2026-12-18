@@ -1,0 +1,9 @@
+node_modules
+dist
+build
+coverage
+.vite
+pnpm-lock.yaml
+src/routeTree.gen.ts
+test-results
+playwright-report

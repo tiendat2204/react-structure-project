@@ -1,0 +1,16 @@
+node_modules
+dist
+build
+coverage
+.vite
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+.cache
+*.tsbuildinfo
+src/routeTree.gen.ts
+.tanstack/
+test-results/
+playwright-report/

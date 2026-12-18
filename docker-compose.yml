@@ -1,0 +1,11 @@
+services:
+  web:
+    build:
+      context: .
+      # VITE_* values must exist while the bundle is built, so they go here, not under environment:.
+      args:
+        VITE_API_BASE_URL: /api/v1
+        VITE_USE_MOCKS: 'true'
+    ports:
+      - '8080:80'
+    restart: unless-stopped
